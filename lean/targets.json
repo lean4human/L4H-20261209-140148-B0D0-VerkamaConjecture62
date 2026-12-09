@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140148-B0D0-VerkamaConjecture62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(\\pi\\in S_n\\) avoid the classical pattern \\(351624\\). If the inversion graph \\(G_\\pi\\) is vertex-2-connected, prove that\n\\[\n\\operatorname{inv}(\\pi)\\ge \\frac{7}{4}n-3.\n\\]",
+          "title": "Inversion lower bound for 2-connected 351624-avoiding permutations (Verkama, Conjecture 6.2)",
+          "value": "Avoiding the pattern 351624, whose inversion graph is the three-rung ladder, raises the general vertex-2-connected inversion bound from a linear coefficient of 3/2 to 7/4. Verkama’s construction in Appendix A attains the bound after rounding up."
+        },
+        "zh": {
+          "statement": "设 \\(\\pi\\in S_n\\) 规避经典模式 \\(351624\\)。如果其逆序图 \\(G_\\pi\\) 是 2-顶点连通的，证明\n\\[\n\\operatorname{inv}(\\pi)\\ge \\frac{7}{4}n-3.\n\\]",
+          "title": "逆序图 2-连通的 351624-规避排列的逆序数下界（Verkama，猜想 6.2）",
+          "value": "模式 351624 的逆序图是三横档梯图。规避这一模式将 2-顶点连通逆序图的逆序数下界的线性系数从 3/2 提高到 7/4。Verkama 在附录 A 中的构造达到向上取整后的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Emil Verkama"
+        ],
+        "locator": "arXiv:2611.17237v1, §6, “Weaker forcing conditions,” Conjecture 6.2, printed p. 26.",
+        "path": "README.md",
+        "prior_credit": "Verkama poses the conjecture and gives a family attaining the bound rounded up in Appendix A, Remark A.2. The TrureTuring contributors prove the complete lower bound in D5.S3.Combinatorics.Permutation.Verkama62Local.result.",
+        "revision": "5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
+        "sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6"
+      },
+      "state": "preparing",
+      "target_digest": "b744e308da16010d3b231031704ca967f3187f3f90113d7d00b565893416a53c"
+    }
+  }
 }
