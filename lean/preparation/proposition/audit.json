@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lengths below three fall outside vertex-2-connectivity. For lengths three through five the six-position pattern is absent for cardinality reasons.",
+      "clause": "permutations",
+      "conclusion": "The bound is asserted for every permutation satisfying those premises and uses that permutation’s own length and inversion count.",
+      "definitions": "A permutation in S_n is a bijection on the one-based labels [n]. Adding one to the value of an element of Fin n identifies its ordered labels with [n].",
+      "dependencies": "Mathlib provides finite ordinals Fin n, permutations as self-equivalences, and the natural order used on lengths and labels.",
+      "hypotheses": "The displayed size condition is part of ordinary vertex-2-connectivity. Avoidance and graph connectivity are the remaining premises on the same permutation.",
+      "nonvacuity": "At length three the decreasing permutation 321 avoids the six-letter pattern, yields a triangle, and remains connected after any vertex deletion.",
+      "quantifiers": "The universal binders range over every natural length and every permutation at that length, before the hypotheses are introduced.",
+      "scope_and_credit": "Emil Verkama supplies the universal assertion in arXiv:2611.17237v1, Conjecture 6.2. The registered assertion ranges over the full class described there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n less than six no increasing embedding exists. At n equal to six the embedding must use all positions, and 351624 itself consequently fails the avoidance premise.",
+      "clause": "pattern-avoidance",
+      "conclusion": "When this avoidance premise and the connectivity premises hold, the target concludes the lower bound for the entire permutation.",
+      "definitions": "The two comparisons agree for all pairs exactly when the selected values have relative order 351624. Adding one to the selected Fin values preserves their strict order.",
+      "dependencies": "The occurrence predicate uses a Mathlib order embedding and arithmetic comparisons on natural labels. The written pattern is the one-based rank vector from Conjecture 6.2.",
+      "hypotheses": "The target premise is the negation of contains351624, implementing membership in Av(351624) with the same classical subsequence definition as the paper.",
+      "nonvacuity": "The permutation 321 supplies a triangle satisfying both avoidance and vertex-2-connectivity. The six-position condition also has an actual occurrence in the permutation 351624.",
+      "quantifiers": "Containment asks for one strictly increasing map of the six pattern positions and then compares every pair of pattern positions. The target negates this existence for the given permutation.",
+      "scope_and_credit": "Verkama defines classical containment in the preliminaries on page 4 and selects 351624 in Conjecture 6.2 on page 26. The six positions may have gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices give a zero product and hence no loop. Reversing the two vertices negates both factors and preserves the product.",
+      "clause": "inversion-graph",
+      "conclusion": "This is the graph whose ordinary vertex-2-connectivity licenses the bound on the number of inversions of the same permutation.",
+      "definitions": "Integer differences compare the one-based values and their one-based inverse positions. The product is negative exactly when the two comparisons have opposite signs, as in the formula on page 4.",
+      "dependencies": "Equiv.symm supplies inverse positions. Mathlib SimpleGraph represents the relation with symmetry and irreflexivity, which are supplied in the frozen definition.",
+      "hypotheses": "Both connectedness premises use this value-labeled inversion graph, including its induced graph on the complement of each singleton.",
+      "nonvacuity": "For 321 all distinct pairs have their value order reversed in the inverse positions. This produces a triangle and provides examples of edges and vertex deletions.",
+      "quantifiers": "The adjacency rule applies to every pair of value vertices u and v of the given permutation. Every vertex appears exactly once among its values.",
+      "scope_and_credit": "The value labeling and the sign-product adjacency come from Verkama’s preliminaries on page 4. The paper identifies the number of graph edges with the inversion number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size premise excludes both smaller complete graphs. At length three, deleting any vertex must leave an edge, a condition met by the triangle.",
+      "clause": "vertex-two-connectivity",
+      "conclusion": "The conclusion applies the same seven-quarters bound to every 351624-avoiding permutation whose inversion graph satisfies all three connectivity conditions.",
+      "definitions": "Ordinary vertex-2-connectivity requires at least three vertices and connectivity before and after deletion of any one vertex. The induced singleton complement keeps precisely the surviving vertices and their edges.",
+      "dependencies": "Mathlib SimpleGraph.Connected expresses ordinary graph connectivity. Mathlib induction of a graph on a subset defines each deleted graph.",
+      "hypotheses": "The size premise, original graph connectivity and all deletion connectivities are jointly required alongside 351624 avoidance.",
+      "nonvacuity": "The decreasing permutation 321 gives K₃, whose three singleton deletions all give K₂. It also meets the avoidance premise.",
+      "quantifiers": "For each permutation, the deletion premise quantifies over every vertex of its inversion graph. The connectivity premise for the original graph also applies to that permutation.",
+      "scope_and_credit": "Conjecture 6.2 invokes ordinary 2-connectivity under the paper’s standard graph conventions on page 4. Theorem C’s weak condition selects only designated vertices and is a distinct statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal pair contributes zero because the positions must be strictly ordered. Each unordered pair is considered in its unique increasing orientation.",
+      "clause": "inversion-count",
+      "conclusion": "The final inequality bounds this exact count after its natural-to-rational cast, preserving the integer value of the count.",
+      "definitions": "A counted pair has the earlier position carrying the greater value. Each edge between two values corresponds to one such pair by taking the two inverse positions in increasing order.",
+      "dependencies": "Mathlib supplies the finite universe of Fin n, finite sums, the decidable order predicates in the summand, and the natural-to-rational cast.",
+      "hypotheses": "The natural inversion count is defined for every permutation, while the lower bound requires the target’s avoidance and vertex-connectivity premises.",
+      "nonvacuity": "All three increasing pairs of positions in 321 are inversions. Its triangle has three edges and the sum evaluates to three.",
+      "quantifiers": "The double sum runs over all ordered pairs of positions in Fin n. Each true inversion predicate contributes one term.",
+      "scope_and_credit": "Verkama’s preliminaries on page 4 identify the inversion number with the number of edges of the value-labeled graph. The count is taken over all positions of the permutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to three the threshold is nine quarters. Because the inversion count is integral, for every n the rational inequality implies the corresponding rounded-up integer bound.",
+      "clause": "rational-lower-bound",
+      "conclusion": "The source’s greater-than-or-equal inequality and Lean’s less-than-or-equal comparison place the same quantity, the inversion count, above the rational threshold (7/4)n − 3.",
+      "definitions": "Rational arithmetic expresses the coefficient seven quarters and the subtraction of three exactly. The natural length and the inversion count are compared through their rational values.",
+      "dependencies": "The frozen target uses Mathlib’s rational numbers, order and casts, and defines the inversion count and graph locally.",
+      "hypotheses": "Classical 351624 avoidance and ordinary vertex-2-connectivity are the conditions in the conjecture. The conclusion applies whenever both hold.",
+      "nonvacuity": "The permutation 321 has three inversions and satisfies the premises at n equal to three. The permutation 3412 gives four inversions and attains the bound at n equal to four.",
+      "quantifiers": "The comparison holds for every natural length and every permutation satisfying the size, avoidance and graph connectivity premises.",
+      "scope_and_credit": "Verkama states the lower bound in Conjecture 6.2 and supplies a family meeting it after rounding in Remark A.2. TrureTuring’s pinned Verkama62Local.result proves the full universal bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a67bdb06e89a7a2f1ceefaddccc653118c2b3dd37b037fa0e6fa193359675a0c",
+  "repository": "lean4human/L4H-20261209-140148-B0D0-VerkamaConjecture62",
+  "reviewer_operation": "site-review-svvQqeyb5KkfP-k9-nkw0M3q7JO0wWuxDNm1Q57ThLY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover all parts of Verkama’s exact assertion, including the universal finite-permutation domain, classical 351624 avoidance, the value-labeled inversion graph, ordinary vertex-2-connectivity, the inversion count and the 7/4 lower bound. Page 4 defines the pattern and graph conventions and §6 on page 26 states the whole conjecture. Appendix A supplies sharpness examples and the pinned TrureTuring theorem supplies the universal lower bound. Each clause has a literal README excerpt and a literal fragment of the frozen Target.lean.",
+  "source_digest": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6",
+  "target_id": "proposition"
+}

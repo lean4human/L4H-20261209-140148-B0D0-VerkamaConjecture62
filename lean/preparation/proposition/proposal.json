@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(\\pi\\in S_n\\) avoid the classical pattern \\(351624\\).",
+      "id": "permutations",
+      "lean_fragment": "∀ (n : ℕ) (π : Equiv.Perm (Fin n)), 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classical avoidance means there are no six increasing positions whose entries have relative order",
+      "id": "pattern-avoidance",
+      "lean_fragment": "∃ f : Fin 6 ↪o Fin n, ∀ i j,\n    (![3, 5, 1, 6, 2, 4] : Fin 6 → ℕ) i < ![3, 5, 1, 6, 2, 4] j ↔\n      (π (f i)).val + 1 < (π (f j)).val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of \\(G_\\pi\\) are labeled by the values of \\(\\pi\\). The two values in an inversion form an edge",
+      "id": "inversion-graph",
+      "lean_fragment": "Adj u v := (((u.val : ℤ) + 1) - ((v.val : ℤ) + 1)) *\n    ((((π.symm u).val : ℤ) + 1) - (((π.symm v).val : ℤ) + 1)) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Vertex-2-connectivity means \\(n\\ge 3\\), \\(G_\\pi\\) is connected, and deleting any one vertex leaves a connected induced graph.",
+      "id": "vertex-two-connectivity",
+      "lean_fragment": "3 ≤ n →\n    ¬ VerkamaConjecture62.contains351624 π →\n    (VerkamaConjecture62.inversionGraph π).Connected →\n    (∀ v, ((VerkamaConjecture62.inversionGraph π).induce {v}ᶜ).Connected)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(\\operatorname{inv}(\\pi)\\) counts pairs \\(i<j\\) with \\(\\pi(i)>\\pi(j)\\).",
+      "id": "inversion-count",
+      "lean_fragment": "∑ i ∈ (Finset.univ : Finset (Fin n)), ∑ j ∈ (Finset.univ : Finset (Fin n)),\n    if i < j ∧ π j < π i then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{inv}(\\pi)\\ge \\frac{7}{4}n-3.",
+      "id": "rational-lower-bound",
+      "lean_fragment": "(7 / 4 : ℚ) * n - 3 ≤ (VerkamaConjecture62.inversionCount π : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Conjecture 6.2 for every finite permutation. It spells out classical avoidance, adjacency in the value-labeled inversion graph, connectivity under every single vertex deletion and the exact rational lower bound.",
+      "credit": "Emil Verkama posed Conjecture 6.2 and gave the sharpness family in arXiv:2611.17237v1. TrureTuring contributors supply a separate Lean proof in D5.S3.Combinatorics.Permutation.Verkama62Local.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Verkama asks whether avoiding the pattern of the three-rung ladder raises the ordinary vertex-2-connected inversion bound from slope 3/2 to slope 7/4. Appendix A provides a family that meets the conjectured bound after rounding up.",
+      "statement": "Let \\(\\pi\\in S_n\\) avoid the classical pattern \\(351624\\). If the inversion graph \\(G_\\pi\\) is vertex-2-connected, prove that\n\\[\n\\operatorname{inv}(\\pi)\\ge \\frac{7}{4}n-3.\n\\]",
+      "title": "Inversion lower bound for 2-connected 351624-avoiding permutations (Verkama, Conjecture 6.2)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化猜想 6.2，覆盖每个有限排列，明确给出经典模式规避、以排列值标记的逆序图、删除任一顶点后的连通性和精确有理数下界。",
+      "credit": "Emil Verkama 在 arXiv:2611.17237v1 提出猜想并给出达到取整下界的排列族。TrureTuring 贡献者在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 D5.S3.Combinatorics.Permutation.Verkama62Local.result 提供完整的 Lean 证明。",
+      "motivation": "Verkama 研究规避三横档梯图所对应的经典模式后，普通 2-顶点连通逆序图的逆序数下界斜率能否从 3/2 提高到 7/4。附录 A 构造了达到取整后下界的排列族。",
+      "statement": "设 \\(\\pi\\in S_n\\) 规避经典模式 \\(351624\\)。如果其逆序图 \\(G_\\pi\\) 是 2-顶点连通的，证明\n\\[\n\\operatorname{inv}(\\pi)\\ge \\frac{7}{4}n-3.\n\\]",
+      "title": "逆序图 2-连通的 351624-规避排列的逆序数下界（Verkama，猜想 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-140148-B0D0-VerkamaConjecture62",
+  "review_scope": {
+    "boundary_cases": "Lengths below three fail ordinary vertex-2-connectivity. At lengths three through five every permutation avoids the pattern automatically, and the graph conditions still determine applicability. At length six the pattern can first occur.",
+    "correspondence": {
+      "conclusion": "The inversion number is at least (7/4)n − 3, with multiplication, subtraction, and comparison in the rationals.",
+      "correspondence": "Adding one identifies the ordered Fin n labels with the paper’s labels. The resulting value permutation and inverse positions give identical adjacency and count conditions. Lean writes the rational threshold on the left of ≤ and the inversion count on the right.",
+      "definitions": "A strictly increasing map of six positions implements classical containment with the ranks 351624. The paper’s adjacency sign test uses value and inverse-position labels. Each strict index pair with reversed values contributes one to the inversion number.",
+      "hypotheses": "The permutation avoids 351624, has at least three entries, has a connected inversion graph, and retains connectivity after deletion of each vertex.",
+      "reviewer": "site-review-svvQqeyb5KkfP-k9-nkw0M3q7JO0wWuxDNm1Q57ThLY",
+      "scope": "The whole numbered conjecture is covered. Problem 6.1 concerns the optimal constants in Theorems A, B and C. The longer-ladder discussion, connectivity-coefficient distribution and random-graph limit have separate source locations.",
+      "source_statement": "Emil Verkama, Permutation patterns and higher connectivity in inversion graphs, arXiv:2611.17237v1, §6, Weaker forcing conditions, Conjecture 6.2, printed page 26, with the preliminaries on printed page 4."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the occurrence predicate, graph and inversion count locally. The pinned TrureTuring theorem is used in the separate solution file.",
+    "domains": "For every natural length, π is a bijection of the finite ordered positions Fin n. Graph labels are permutation values. Inversion counts are natural numbers and the bound is in the rationals.",
+    "nonvacuity": "The decreasing permutation 321 avoids every six-position pattern. Its inversion graph is K₃, each single deletion leaves K₂, and its three inversions satisfy the nine-quarters threshold.",
+    "preparer": "site-publication-5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
+    "reviewer": "site-review-svvQqeyb5KkfP-k9-nkw0M3q7JO0wWuxDNm1Q57ThLY",
+    "source_sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6",
+    "target_digest": "b744e308da16010d3b231031704ca967f3187f3f90113d7d00b565893416a53c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Emil Verkama"
+    ],
+    "locator": "arXiv:2611.17237v1, §6, “Weaker forcing conditions,” Conjecture 6.2, printed p. 26.",
+    "path": "README.md",
+    "prior_credit": "Verkama poses the conjecture and gives a family attaining the bound rounded up in Appendix A, Remark A.2. The TrureTuring contributors prove the complete lower bound in D5.S3.Combinatorics.Permutation.Verkama62Local.result.",
+    "revision": "5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
+    "sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6"
+  },
+  "source_digest": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6",
+  "sources": {
+    "README.md": {
+      "sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A classical occurrence of the one-line pattern 351624. -/\ndef VerkamaConjecture62.contains351624 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin 6 ↪o Fin n, ∀ i j,\n    (![3, 5, 1, 6, 2, 4] : Fin 6 → ℕ) i < ![3, 5, 1, 6, 2, 4] j ↔\n      (π (f i)).val + 1 < (π (f j)).val + 1\n\n/-- The inversion graph with each vertex labeled by its value in the permutation.\n    In the paper the vertex corresponding to u has label u.val + 1. -/\ndef VerkamaConjecture62.inversionGraph {n : ℕ} (π : Equiv.Perm (Fin n)) :\n    SimpleGraph (Fin n) where\n  Adj u v := (((u.val : ℤ) + 1) - ((v.val : ℤ) + 1)) *\n    ((((π.symm u).val : ℤ) + 1) - (((π.symm v).val : ℤ) + 1)) < 0\n  symm := ⟨by\n    intro u v huv\n    have h :\n        (((v.val : ℤ) + 1) - ((u.val : ℤ) + 1)) *\n          ((((π.symm v).val : ℤ) + 1) - (((π.symm u).val : ℤ) + 1)) =\n        (((u.val : ℤ) + 1) - ((v.val : ℤ) + 1)) *\n          ((((π.symm u).val : ℤ) + 1) - (((π.symm v).val : ℤ) + 1)) := by ring\n    rwa [h]⟩\n  loopless := ⟨by intro u; simp⟩\n\n/-- Count the pairs of increasing positions whose values decrease. -/\ndef VerkamaConjecture62.inversionCount {n : ℕ} (π : Equiv.Perm (Fin n)) : ℕ :=\n  ∑ i ∈ (Finset.univ : Finset (Fin n)), ∑ j ∈ (Finset.univ : Finset (Fin n)),\n    if i < j ∧ π j < π i then 1 else 0\n\n/-- Verkama, Conjecture 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (π : Equiv.Perm (Fin n)), 3 ≤ n →\n    ¬ VerkamaConjecture62.contains351624 π →\n    (VerkamaConjecture62.inversionGraph π).Connected →\n    (∀ v, ((VerkamaConjecture62.inversionGraph π).induce {v}ᶜ).Connected) →\n    (7 / 4 : ℚ) * n - 3 ≤ (VerkamaConjecture62.inversionCount π : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "b744e308da16010d3b231031704ca967f3187f3f90113d7d00b565893416a53c"
+  },
+  "target_id": "proposition"
+}
