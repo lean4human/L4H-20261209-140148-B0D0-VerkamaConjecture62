@@ -24,6 +24,30 @@
           "value": "模式 351624 的逆序图是三横档梯图。规避这一模式将 2-顶点连通逆序图的逆序数下界的线性系数从 3/2 提高到 7/4。Verkama 在附录 A 中的构造达到向上取整后的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Lengths below three fail ordinary vertex-2-connectivity. At lengths three through five every permutation avoids the pattern automatically, and the graph conditions still determine applicability. At length six the pattern can first occur.",
+        "correspondence": {
+          "conclusion": "The inversion number is at least (7/4)n − 3, with multiplication, subtraction, and comparison in the rationals.",
+          "correspondence": "Adding one identifies the ordered Fin n labels with the paper’s labels. The resulting value permutation and inverse positions give identical adjacency and count conditions. Lean writes the rational threshold on the left of ≤ and the inversion count on the right.",
+          "definitions": "A strictly increasing map of six positions implements classical containment with the ranks 351624. The paper’s adjacency sign test uses value and inverse-position labels. Each strict index pair with reversed values contributes one to the inversion number.",
+          "hypotheses": "The permutation avoids 351624, has at least three entries, has a connected inversion graph, and retains connectivity after deletion of each vertex.",
+          "reviewer": "site-review-svvQqeyb5KkfP-k9-nkw0M3q7JO0wWuxDNm1Q57ThLY",
+          "scope": "The whole numbered conjecture is covered. Problem 6.1 concerns the optimal constants in Theorems A, B and C. The longer-ladder discussion, connectivity-coefficient distribution and random-graph limit have separate source locations.",
+          "source_statement": "Emil Verkama, Permutation patterns and higher connectivity in inversion graphs, arXiv:2611.17237v1, §6, Weaker forcing conditions, Conjecture 6.2, printed page 26, with the preliminaries on printed page 4."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the occurrence predicate, graph and inversion count locally. The pinned TrureTuring theorem is used in the separate solution file.",
+        "domains": "For every natural length, π is a bijection of the finite ordered positions Fin n. Graph labels are permutation values. Inversion counts are natural numbers and the bound is in the rationals.",
+        "evidence": {
+          "audit_sha256": "5a91d7cfe4579cd700542481e29ca551e89d43d60168135c8b21f9acc0267f21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a67bdb06e89a7a2f1ceefaddccc653118c2b3dd37b037fa0e6fa193359675a0c"
+        },
+        "nonvacuity": "The decreasing permutation 321 avoids every six-position pattern. Its inversion graph is K₃, each single deletion leaves K₂, and its three inversions satisfy the nine-quarters threshold.",
+        "preparer": "site-publication-5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
+        "reviewer": "site-review-svvQqeyb5KkfP-k9-nkw0M3q7JO0wWuxDNm1Q57ThLY",
+        "source_sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6",
+        "target_digest": "b744e308da16010d3b231031704ca967f3187f3f90113d7d00b565893416a53c"
+      },
       "source": {
         "authors": [
           "Emil Verkama"
@@ -34,7 +58,7 @@
         "revision": "5501a5a2cefacfd5ac4ed2fa2d8f0064a62b3341",
         "sha256": "a87b758e683552f1cb0c685820d12d776af6c12dd5842fdf98353b281c7727d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b744e308da16010d3b231031704ca967f3187f3f90113d7d00b565893416a53c"
     }
   }
